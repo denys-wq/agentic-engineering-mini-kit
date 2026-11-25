@@ -9,8 +9,8 @@ files_hint: ["lib/claude/parse.js", "test/parse.test.js"]
 owner: "maintainer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — lib/claude/parse.js — толерантний JSONL-парсер

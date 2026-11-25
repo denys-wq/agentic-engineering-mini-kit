@@ -32,7 +32,7 @@
       "dod": "unit tests for AC-02 (corrupted file skipped) and AC-08 (truncated tail tolerated) pass",
       "files_hint": ["lib/claude/parse.js", "test/parse.test.js"],
       "file": "docs/features/session-index/tasks/t3-tolerant-jsonl-parser.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T4",
