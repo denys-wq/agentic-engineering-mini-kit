@@ -7,7 +7,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
-| T1 | Розширити фікстури й тестовий гарнес edge-case сценаріями | tests | maintainer | S | — | todo | — |
+| T1 | Розширити фікстури й тестовий гарнес edge-case сценаріями | tests | maintainer | S | — | done | COMMIT |
 | T2 | `lib/claude/scan.js` — перелік проєктів і сесій верхнього рівня | infra | maintainer | S | T1 | todo | — |
 | T3 | `lib/claude/parse.js` — толерантний JSONL-парсер | infra | maintainer | M | T1 | todo | — |
 | T4 | `lib/store.js` — lookup власних назв | infra | maintainer | S | T1 | todo | — |

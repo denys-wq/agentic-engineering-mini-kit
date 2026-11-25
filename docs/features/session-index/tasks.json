@@ -10,7 +10,7 @@
       "dod": "fixtures/helpers read without failure; npm run verify stays green",
       "files_hint": ["fixtures/claude-home/projects/", "fixtures/agent-ops-home/sessions.json", "test/helpers.js"],
       "file": "docs/features/session-index/tasks/t1-extend-fixtures-and-harness.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",

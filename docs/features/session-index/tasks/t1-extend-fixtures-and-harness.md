@@ -9,8 +9,8 @@ files_hint: ["fixtures/claude-home/projects/", "fixtures/agent-ops-home/sessions
 owner: "maintainer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T1 — Розширити фікстури й тестовий гарнес edge-case сценаріями
