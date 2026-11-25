@@ -9,8 +9,8 @@ files_hint: ["lib/claude/scan.js", "test/scan.test.js"]
 owner: "maintainer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — lib/claude/scan.js — перелік проєктів і сесій верхнього рівня

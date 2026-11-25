@@ -21,7 +21,7 @@
       "dod": "unit tests for AC-04 (nested transcripts excluded) and AC-12 (empty/unreadable project) pass",
       "files_hint": ["lib/claude/scan.js", "test/scan.test.js"],
       "file": "docs/features/session-index/tasks/t2-scan-claude-home.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",
