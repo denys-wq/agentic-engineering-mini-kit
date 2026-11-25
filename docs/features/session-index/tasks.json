@@ -43,7 +43,7 @@
       "dod": "unit tests for missing/empty/unreadable store and a known label all return the spec'd result",
       "files_hint": ["lib/store.js", "test/store.test.js"],
       "file": "docs/features/session-index/tasks/t4-dashboard-store-lookup.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T5",
