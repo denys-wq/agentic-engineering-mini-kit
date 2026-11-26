@@ -1,0 +1,117 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { sessionIndexPage } from '../views/session-index.js';
+
+function baseData(overrides = {}) {
+  return {
+    summary: { sessions: 2, activeDays: 2, turns: 3, tokens: 1234 },
+    dailyCharts: {
+      days: ['2026-08-20'],
+      sessionsByProjectPerDay: [{ day: '2026-08-20', byProject: { '-Users-demo-sources-checkout-api': 2 }, total: 2 }],
+      tokensByTypePerDay: [{ day: '2026-08-20', output: 10, input: 20, cache: 5, total: 35 }],
+    },
+    modelsDistribution: [{ model: 'claude-opus-5', tokens: 1234, share: 1 }],
+    projectsTable: [{ project: '-Users-demo-sources-checkout-api', sessions: 2, tokens: 1234, rank: 0, sparkline: [2] }],
+    sessions: [
+      {
+        sessionId: 'aaaaaaaa-1111-4111-8111-111111111111',
+        project: '-Users-demo-sources-checkout-api',
+        mtimeMs: Date.now(),
+        totalTokens: 1234,
+        label: 'Fixture label',
+        displaySignature: 'Fixture label',
+      },
+    ],
+    skipped: [],
+    searchHadNoMatch: false,
+    limitNote: null,
+    project: null,
+    q: '',
+    limit: 50,
+    ...overrides,
+  };
+}
+
+test('default state: renders every default-state component', () => {
+  const html = sessionIndexPage(baseData());
+  assert.match(html, /class="stats"/);
+  assert.match(html, /class="chart-host"/);
+  assert.match(html, /class="models-bar"/);
+  assert.match(html, /class="table-wrap"/);
+  assert.match(html, /Fixture label/);
+  assert.doesNotMatch(html, /class="empty"/);
+});
+
+test('empty — no projects/sessions: renders the empty state and nothing else', () => {
+  const html = sessionIndexPage(
+    baseData({
+      summary: { sessions: 0, activeDays: 0, turns: 0, tokens: 0 },
+      projectsTable: [],
+      sessions: [],
+      searchHadNoMatch: false,
+    }),
+  );
+  assert.match(html, /class="empty"/);
+  assert.match(html, /No sessions found in CLAUDE_HOME for the last 30 days\./);
+  assert.doesNotMatch(html, /class="stats"/);
+});
+
+test('empty — search no match: retains the typed query and explains why it is empty', () => {
+  const html = sessionIndexPage(
+    baseData({
+      summary: { sessions: 0, activeDays: 0, turns: 0, tokens: 0 },
+      projectsTable: [],
+      sessions: [],
+      searchHadNoMatch: true,
+      q: 'zzz-nothing',
+    }),
+  );
+  assert.match(html, /class="empty"/);
+  assert.match(html, /No sessions match &quot;zzz-nothing&quot;\./);
+  assert.match(html, /value="zzz-nothing"/);
+});
+
+test('partial — skipped items: shows the skipped Note alongside the full default panel set', () => {
+  const html = sessionIndexPage(
+    baseData({ skipped: [{ name: 'broken.jsonl', reason: 'empty' }, { name: 'weird-project', reason: 'unreadable project' }] }),
+  );
+  assert.match(html, /class="note"/);
+  assert.match(html, /2 items skipped/);
+  assert.match(html, /broken\.jsonl/);
+  assert.match(html, /unreadable project/);
+  assert.match(html, /class="stats"/);
+});
+
+test('validation — invalid limit: shows the fallback Note alongside the full default panel set', () => {
+  const html = sessionIndexPage(baseData({ limitNote: 'limit "abc" is not valid — showing default 50' }));
+  assert.match(html, /class="note"/);
+  assert.match(html, /limit &quot;abc&quot; is not valid/);
+  assert.match(html, /class="stats"/);
+});
+
+test('XSS regression: a project name containing markup is always escaped', () => {
+  const evilProject = '-Users-demo-<script>evil()</script>';
+  const html = sessionIndexPage(
+    baseData({
+      projectsTable: [{ project: evilProject, sessions: 1, tokens: 10, rank: 0, sparkline: [1] }],
+      dailyCharts: {
+        days: ['2026-08-20'],
+        sessionsByProjectPerDay: [{ day: '2026-08-20', byProject: { [evilProject]: 1 }, total: 1 }],
+        tokensByTypePerDay: [{ day: '2026-08-20', output: 1, input: 1, cache: 1, total: 3 }],
+      },
+      sessions: [
+        {
+          sessionId: 'bbbbbbbb-2222-4222-8222-222222222222',
+          project: evilProject,
+          mtimeMs: Date.now(),
+          totalTokens: 10,
+          label: null,
+          displaySignature: '<img src=x onerror=alert(1)>',
+        },
+      ],
+    }),
+  );
+  assert.doesNotMatch(html, /<script>evil/);
+  assert.doesNotMatch(html, /<img src=x onerror/);
+  assert.match(html, /&lt;script&gt;/);
+});

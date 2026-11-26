@@ -87,7 +87,7 @@
       "dod": "one test per SCR-01 state (default/empty-none/empty-search/partial-skipped/validation-limit) plus an esc() regression pass",
       "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
       "file": "docs/features/session-index/tasks/t8-compose-dashboard-view.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T9",

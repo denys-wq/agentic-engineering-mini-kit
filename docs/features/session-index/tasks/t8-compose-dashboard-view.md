@@ -9,8 +9,8 @@ files_hint: ["views/session-index.js", "test/session-index-view.test.js"]
 owner: "maintainer"
 estimate: "L"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T8 — views/session-index.js — композиція SCR-01 (усі 5 станів)
