@@ -208,7 +208,7 @@
       "dod": "no mkdtempSync call targets fixtures/; both use os.tmpdir()",
       "files_hint": ["test/scan.test.js", "test/store.test.js"],
       "file": "docs/features/session-index/tasks/t19-temp-dirs-out-of-fixtures.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T20",

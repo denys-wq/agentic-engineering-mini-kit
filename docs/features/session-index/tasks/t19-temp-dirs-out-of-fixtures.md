@@ -9,8 +9,8 @@ files_hint: ["test/scan.test.js", "test/store.test.js"]
 owner: "maintainer"
 estimate: "XS"
 context_budget: "S"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T19 — test/scan.test.js, test/store.test.js — move mkdtempSync out of the committed fixture tree

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import * as fs from 'node:fs';
+import * as os from 'node:os';
 import './helpers.js';
 import { readLabels, labelFor, agentOpsHome } from '../lib/store.js';
 import { fixtureAgentOpsHome } from './helpers.js';
@@ -33,7 +34,7 @@ test('a missing store file is an empty store, not an error (AC-13)', (t) => {
 });
 
 test('a corrupted (non-JSON) store file is an empty store, not an error (AC-13)', (t) => {
-  const tmp = fs.mkdtempSync(join(fixtureAgentOpsHome, 'tmp-store-'));
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-store-'));
   t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); process.env.AGENT_OPS_HOME = prev; });
   fs.writeFileSync(join(tmp, 'sessions.json'), 'not valid json {{{');
   const prev = process.env.AGENT_OPS_HOME;
@@ -42,7 +43,7 @@ test('a corrupted (non-JSON) store file is an empty store, not an error (AC-13)'
 });
 
 test('a store file that is valid JSON but parses to null is an empty store, not an error (AC-13)', (t) => {
-  const tmp = fs.mkdtempSync(join(fixtureAgentOpsHome, 'tmp-store-'));
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-store-'));
   t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); process.env.AGENT_OPS_HOME = prev; });
   fs.writeFileSync(join(tmp, 'sessions.json'), 'null');
   const prev = process.env.AGENT_OPS_HOME;
@@ -51,7 +52,7 @@ test('a store file that is valid JSON but parses to null is an empty store, not 
 });
 
 test('a store file that is valid JSON but parses to an array is an empty store, not an error (AC-13)', (t) => {
-  const tmp = fs.mkdtempSync(join(fixtureAgentOpsHome, 'tmp-store-'));
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-store-'));
   t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); process.env.AGENT_OPS_HOME = prev; });
   fs.writeFileSync(join(tmp, 'sessions.json'), '[1,2]');
   const prev = process.env.AGENT_OPS_HOME;
@@ -60,7 +61,7 @@ test('a store file that is valid JSON but parses to an array is an empty store, 
 });
 
 test('a store file that is valid JSON but parses to a string is an empty store, not an error (AC-13)', (t) => {
-  const tmp = fs.mkdtempSync(join(fixtureAgentOpsHome, 'tmp-store-'));
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-store-'));
   t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); process.env.AGENT_OPS_HOME = prev; });
   fs.writeFileSync(join(tmp, 'sessions.json'), '"x"');
   const prev = process.env.AGENT_OPS_HOME;

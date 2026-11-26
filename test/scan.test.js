@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import * as os from 'node:os';
 import { join } from 'node:path';
 import './helpers.js';
 import { listSessionFiles } from '../lib/claude/scan.js';
@@ -39,7 +40,7 @@ test('missing projects home dir returns an empty result, never throws (AC-12)', 
 });
 
 test('empty projects home dir returns an empty result (AC-12)', (t) => {
-  const tmp = fs.mkdtempSync(join(fixtureHome, 'tmp-empty-'));
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-empty-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   const { sessions, skipped } = listSessionFiles(tmp);
   assert.deepEqual(sessions, []);
@@ -48,7 +49,7 @@ test('empty projects home dir returns an empty result (AC-12)', (t) => {
 
 test('an unreadable project (e.g. a symlink) is skipped with a short reason, scan continues with readable projects (AC-12)', (t) => {
   const real = fs.lstatSync;
-  const tmp = fs.mkdtempSync(join(fixtureHome, 'tmp-mixed-'));
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-mixed-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   fs.mkdirSync(join(tmp, 'good-project'));
   fs.writeFileSync(join(tmp, 'good-project', 'session-one.jsonl'), '{"type":"user","timestamp":"2026-08-20T00:00:00.000Z"}\n');
@@ -69,7 +70,7 @@ test('an unreadable project (e.g. a symlink) is skipped with a short reason, sca
 
 test('a symlinked/unreadable session file is skipped and counted, never read as a session (AC-02, AC-12, spec §6.1)', (t) => {
   const real = fs.lstatSync;
-  const tmp = fs.mkdtempSync(join(fixtureHome, 'tmp-session-symlink-'));
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-session-symlink-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   fs.mkdirSync(join(tmp, 'mixed-project'));
   fs.writeFileSync(join(tmp, 'mixed-project', 'real-session.jsonl'), '{"type":"user","timestamp":"2026-08-20T00:00:00.000Z"}\n');
