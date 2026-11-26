@@ -9,8 +9,8 @@ files_hint: ["views/session-index.js", "test/session-index-view.test.js"]
 owner: "maintainer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T15 — views/session-index.js — add a real UI control for the project filter

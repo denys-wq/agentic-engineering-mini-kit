@@ -208,13 +208,13 @@ function renderLimitNote(limitNote) {
   return `<div class="note">${esc(limitNote)}</div>`;
 }
 
-function renderProjectsTable(projectsTable, projectRank) {
+function renderProjectsTable(projectsTable, projectRank, { q, limit } = {}) {
   if (!projectsTable.length) return '';
   const rows = projectsTable
     .map((row) => {
       const rank = projectRank.get(row.project) ?? row.rank ?? null;
       return `<tr>
-<td data-label="Project"><span class="project"><span class="${markClass(rank)}"></span><span class="project-name">${esc(shortProjectName(row.project))}</span><span class="project-path">${esc(restorePath(row.project))}*</span></span></td>
+<td data-label="Project"><span class="project"><span class="${markClass(rank)}"></span><a href="${buildQuery({ project: row.project, q, limit })}" class="project-name">${esc(shortProjectName(row.project))}</a><span class="project-path">${esc(restorePath(row.project))}*</span></span></td>
 <td class="num" data-label="Sessions">${row.sessions}</td>
 <td class="num" data-label="Tokens">${fmtTokens(row.tokens)}</td>
 <td data-label="Activity" class="spark-cell">${renderSparkline(row.sparkline)}</td>
@@ -260,7 +260,7 @@ ${renderToolbar(filters)}
 <div class="panel"><h2>Tokens by type</h2>${renderTokensByTypeChart(data.dailyCharts)}</div>
 </div>
 ${renderModelsBar(data.modelsDistribution)}
-${renderProjectsTable(data.projectsTable, projectRank)}
+${renderProjectsTable(data.projectsTable, projectRank, filters)}
 ${renderSessionsTable(data.sessions)}`;
 }
 

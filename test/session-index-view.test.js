@@ -89,6 +89,13 @@ test('validation — invalid limit: shows the fallback Note alongside the full d
   assert.match(html, /class="stats"/);
 });
 
+test('projects table: each project name is a link into that project filter', () => {
+  const html = sessionIndexPage(baseData({ q: 'checkout', limit: 50 }));
+  const encodedProject = encodeURIComponent('-Users-demo-sources-checkout-api').replace(/%2D/g, '-');
+  const hrefPattern = new RegExp(`<a href="/\\?[^"]*project=${encodedProject}[^"]*"[^>]*>[^<]*checkout-api`);
+  assert.match(html, hrefPattern, 'project row should render as a link whose href carries project=<encoded-project>');
+});
+
 test('XSS regression: a project name containing markup is always escaped', () => {
   const evilProject = '-Users-demo-<script>evil()</script>';
   const html = sessionIndexPage(

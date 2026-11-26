@@ -164,7 +164,7 @@
       "dod": "project-table rows link to ?project=<dir>, preserving q/limit",
       "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
       "file": "docs/features/session-index/tasks/t15-project-filter-ui-control.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T16",
