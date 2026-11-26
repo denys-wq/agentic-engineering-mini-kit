@@ -76,7 +76,7 @@
       "dod": "route test for all three limit branches (invalid/over-1000/valid) passes; npm run verify green",
       "files_hint": ["server.js", "test/session-index-route.test.js"],
       "file": "docs/features/session-index/tasks/t7-wire-dashboard-route.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T8",

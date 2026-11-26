@@ -9,8 +9,8 @@ files_hint: ["server.js", "test/session-index-route.test.js"]
 owner: "maintainer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T7 — Маршрут GET / у server.js — query-параметри й композиція
