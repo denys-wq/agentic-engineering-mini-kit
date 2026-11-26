@@ -9,8 +9,8 @@ files_hint: ["lib/claude/scan.js", "test/scan.test.js"]
 owner: "maintainer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T14 — lib/claude/scan.js — symlinked/unreadable session files must be skipped, not read or dropped

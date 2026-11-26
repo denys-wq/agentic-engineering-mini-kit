@@ -66,3 +66,24 @@ test('an unreadable project (e.g. a symlink) is skipped with a short reason, sca
   assert.equal(skipped[0].name, 'broken-symlink-project');
   assert.equal(skipped[0].reason, 'unreadable project');
 });
+
+test('a symlinked/unreadable session file is skipped and counted, never read as a session (AC-02, AC-12, spec §6.1)', (t) => {
+  const real = fs.lstatSync;
+  const tmp = fs.mkdtempSync(join(fixtureHome, 'tmp-session-symlink-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  fs.mkdirSync(join(tmp, 'mixed-project'));
+  fs.writeFileSync(join(tmp, 'mixed-project', 'real-session.jsonl'), '{"type":"user","timestamp":"2026-08-20T00:00:00.000Z"}\n');
+  fs.writeFileSync(join(tmp, 'mixed-project', 'broken-link.jsonl'), '');
+
+  t.mock.method(fs, 'lstatSync', (p) => {
+    if (String(p).endsWith('broken-link.jsonl')) throw new Error('ELOOP: too many symbolic links encountered');
+    return real(p);
+  });
+
+  const { sessions, skipped } = listSessionFiles(tmp);
+  assert.equal(sessions.length, 1);
+  assert.equal(sessions[0].filename, 'real-session.jsonl');
+  assert.equal(skipped.length, 1);
+  assert.equal(skipped[0].name, 'broken-link.jsonl');
+  assert.ok(skipped[0].reason && skipped[0].reason.length > 0);
+});
