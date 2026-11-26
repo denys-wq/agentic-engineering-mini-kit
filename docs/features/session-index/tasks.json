@@ -219,7 +219,7 @@
       "dod": ".cursor/rules/javascript.mdc, tests.mdc, views.mdc exist again and match .claude/rules/",
       "files_hint": [".cursor/rules/javascript.mdc", ".cursor/rules/tests.mdc", ".cursor/rules/views.mdc"],
       "file": "docs/features/session-index/tasks/t20-restore-cursor-rules-mirrors.md",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }

@@ -9,8 +9,8 @@ files_hint: [".cursor/rules/javascript.mdc", ".cursor/rules/tests.mdc", ".cursor
 owner: "maintainer"
 estimate: "XS"
 context_budget: "S"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T20 — Restore .cursor/rules/*.mdc mirrors deleted outside their own commit

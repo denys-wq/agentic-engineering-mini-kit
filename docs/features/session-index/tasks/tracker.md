@@ -26,6 +26,6 @@
 | T17 | `views/session-index.js` — шлях проєкту з `cwd`, не дефіс-спліт | ui | maintainer | M | — | done | COMMIT |
 | T18 | `scripts/demo.mjs` — лише fixtures, вікно годинника | infra | maintainer | S | — | done | COMMIT |
 | T19 | Тимчасові теки тестів поза `fixtures/` | tests | maintainer | XS | — | done | COMMIT |
-| T20 | Відновити `.cursor/rules/*.mdc` | infra | maintainer | XS | — | todo | — |
+| T20 | Відновити `.cursor/rules/*.mdc` | infra | maintainer | XS | — | done | COMMIT |
 
 **Total:** 20 задач (T1–T11 done; T12–T20 — review session-index 2026-11-26 follow-up, `_review/review-2026-11-26.md`).
