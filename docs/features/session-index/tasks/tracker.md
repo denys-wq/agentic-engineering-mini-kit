@@ -16,7 +16,7 @@
 | T7 | Маршрут `GET /` у `server.js` | ports | maintainer | M | T6, T8 | done | COMMIT |
 | T8 | `views/session-index.js` — композиція SCR-01 | ui | maintainer | L | T6 | done | COMMIT |
 | T9 | `public/chart-tip.js` — підказка графіка | ui | maintainer | S | T8 | done | COMMIT |
-| T10 | Бенчмарк p95 на теплому кеші (~200 сесій) | tests | maintainer | S | T7 | todo | — |
+| T10 | Бенчмарк p95 на теплому кеші (~200 сесій) | tests | maintainer | S | T7 | done | COMMIT |
 | T11 | Крос-панельні приймальні тести (AC-05 та інші) | tests | maintainer | M | T7, T9 | todo | — |
 
 **Total:** 11 задач, ~7–9 person-days (феча розміру `L`, маршрут `full`).

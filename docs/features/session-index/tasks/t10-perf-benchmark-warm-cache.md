@@ -9,8 +9,8 @@ files_hint: ["test/perf-benchmark.test.js"]
 owner: "maintainer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T10 — Бенчмарк p95 на теплому кеші (~200 сесій) — інформаційний звіт

@@ -109,7 +109,7 @@
       "dod": "benchmark runs inside npm run verify, always green, logs p95 without hard-failing on threshold",
       "files_hint": ["test/perf-benchmark.test.js"],
       "file": "docs/features/session-index/tasks/t10-perf-benchmark-warm-cache.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T11",
