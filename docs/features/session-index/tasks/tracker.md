@@ -27,5 +27,6 @@
 | T18 | `scripts/demo.mjs` — лише fixtures, вікно годинника | infra | maintainer | S | — | done | COMMIT |
 | T19 | Тимчасові теки тестів поза `fixtures/` | tests | maintainer | XS | — | done | COMMIT |
 | T20 | Відновити `.cursor/rules/*.mdc` | infra | maintainer | XS | — | done | COMMIT |
+| T21 | Guard-тест `no-temp-dirs-in-fixtures` — `fileURLToPath` замість `pathname` | tests | maintainer | XS | — | done | COMMIT |
 
-**Total:** 20 задач (T1–T11 done; T12–T20 — review session-index 2026-11-26 follow-up, `_review/review-2026-11-26.md`).
+**Total:** 21 задача (T1–T11 done; T12–T20 — review session-index 2026-11-26 follow-up, `_review/review-2026-11-26.md`; T21 — review session-index 2026-11-27 follow-up, `_review/review-2026-11-27.md`).

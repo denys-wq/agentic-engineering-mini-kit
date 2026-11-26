@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Guard against test files creating mkdtempSync() directories inside the
 // committed fixtures/ tree (fixtureHome / fixtureAgentOpsHome). An
@@ -9,7 +11,14 @@ import { join } from 'node:path';
 // node --test can run files concurrently against that shared read-only
 // ground truth (see test/metrics-aggregate.test.js's own comment on the
 // same hazard). Temp dirs belong under os.tmpdir() instead.
-const testDir = new URL('.', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+//
+// resolveDir must use fileURLToPath, not raw URL#pathname: pathname stays
+// percent-encoded, so a repo path with a space or non-ASCII character
+// (e.g. a Cyrillic Windows username) breaks fs.readdirSync below.
+function resolveDir(url) {
+  return dirname(fileURLToPath(url));
+}
+const testDir = resolveDir(import.meta.url);
 const selfFile = 'no-temp-dirs-in-fixtures.test.js';
 const forbiddenSubstrings = ['mkdtempSync(join(fixtureHome', 'mkdtempSync(join(fixtureAgentOpsHome'];
 
@@ -31,4 +40,15 @@ test('no test file calls mkdtempSync() with a path built from fixtureHome or fix
   }
 
   assert.deepEqual(offenders, [], `found mkdtempSync() calls targeting the committed fixture tree:\n${offenders.join('\n')}`);
+});
+
+test('resolveDir() must survive a directory name with a space and a non-ASCII character', () => {
+  const dir = fs.mkdtempSync(join(tmpdir(), 'no-temp-dirs-check é -'));
+  try {
+    fs.writeFileSync(join(dir, 'probe.test.js'), '// probe\n');
+    const url = pathToFileURL(join(dir, 'self.test.js'));
+    assert.deepEqual(fs.readdirSync(resolveDir(url)), ['probe.test.js']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

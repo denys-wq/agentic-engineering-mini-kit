@@ -220,6 +220,17 @@
       "files_hint": [".cursor/rules/javascript.mdc", ".cursor/rules/tests.mdc", ".cursor/rules/views.mdc"],
       "file": "docs/features/session-index/tasks/t20-restore-cursor-rules-mirrors.md",
       "status": "done"
+    },
+    {
+      "id": "T21",
+      "title": "test/no-temp-dirs-in-fixtures.test.js - resolve its own directory with fileURLToPath, not raw URL#pathname",
+      "layer": "tests",
+      "deps": [],
+      "acs": [],
+      "dod": "regression test is RED against the pre-fix .pathname derivation and GREEN after switching to fileURLToPath",
+      "files_hint": ["test/no-temp-dirs-in-fixtures.test.js"],
+      "file": "docs/features/session-index/tasks/t21-guard-test-path-non-ascii.md",
+      "status": "done"
     }
   ]
 }
