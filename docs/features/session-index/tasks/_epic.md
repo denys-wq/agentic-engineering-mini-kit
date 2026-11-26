@@ -59,6 +59,27 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](../tas
 
 **Total:** 11 задач.
 
+## Review follow-up (T12–T20)
+
+`/sdd:review` на 2026-11-26 дав вердикт **CHANGES REQUESTED**: 9 знахідок "Fix now", зафіксовані
+як задачі T12–T20 (повний текст кожної — у `tasks/t12-…md`…`t20-…md`; джерело —
+[`_review/review-2026-11-26.md`](../_review/review-2026-11-26.md)). Усі незалежні одна від одної —
+виправляють конкретний баг чи конвенційне відхилення, знайдене рев'ю, а не нову функціональність.
+
+| # | Task | Layer | DoD (short) |
+|---|---|---|---|
+| T12 | `server.js`/`metrics.js` — захист query-параметрів від масивів | ports | `?q=a&q=b` не валить 500 |
+| T13 | `parse.js`/`metrics.js`/`store.js` — захист від не-об'єктного JSON | infra | `null`-запис/лейбл/сховище не валять сторінку |
+| T14 | `scan.js` — симлінки/збої stat у `skipped` | infra | символічне посилання рахується, не читається як дані |
+| T15 | `views/session-index.js` — UI-елемент фільтра за проєктом | ui | рядок таблиці проєктів — лінк на `?project=` |
+| T16 | `views/session-index.js` — лічильник «скипнуто» в empty-станах | ui | обидві empty-гілки рендерять `renderSkippedNote` |
+| T17 | `views/session-index.js` — шлях проєкту з `cwd` | ui | дефіс у реальній назві теки не калічиться |
+| T18 | `scripts/demo.mjs` — лише fixtures, вікно годинника | infra | `npm run demo` не читає реальний `~/.agent-ops` |
+| T19 | Тимчасові теки тестів поза `fixtures/` | tests | `mkdtempSync` цілить `os.tmpdir()` |
+| T20 | Відновити `.cursor/rules/*.mdc` | infra | три файли знову дзеркалять `.claude/rules/` |
+
+**Total (з follow-up):** 20 задач.
+
 ## Risks / Hard rules
 
 - **Allowlist ADR-0001 (успадковано):** читати лише `type`, `timestamp`, `cwd`, `aiTitle`;

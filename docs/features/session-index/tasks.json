@@ -121,6 +121,105 @@
       "files_hint": ["test/session-index-acceptance.test.js"],
       "file": "docs/features/session-index/tasks/t11-cross-panel-acceptance-tests.md",
       "status": "done"
+    },
+    {
+      "id": "T12",
+      "title": "server.js / metrics.js - guard query params against array values",
+      "layer": "ports",
+      "deps": [],
+      "acs": ["AC-11", "AC-14"],
+      "dod": "GET /?q=a&q=b (and repeated project/limit) returns 200, not 500",
+      "files_hint": ["server.js", "lib/claude/metrics.js", "test/session-index-route.test.js"],
+      "file": "docs/features/session-index/tasks/t12-query-param-type-guard.md",
+      "status": "todo"
+    },
+    {
+      "id": "T13",
+      "title": "parse.js / metrics.js / store.js - guard against non-object JSON",
+      "layer": "infra",
+      "deps": [],
+      "acs": ["AC-02", "AC-13"],
+      "dod": "null/non-object JSONL record, non-string label/aiTitle, and null sessions.json all degrade gracefully, never throw",
+      "files_hint": ["lib/claude/parse.js", "lib/claude/metrics.js", "lib/store.js", "test/parse.test.js", "test/metrics-facts.test.js", "test/store.test.js"],
+      "file": "docs/features/session-index/tasks/t13-non-object-json-guards.md",
+      "status": "todo"
+    },
+    {
+      "id": "T14",
+      "title": "lib/claude/scan.js - symlinked/unreadable session files must be skipped, not read or dropped",
+      "layer": "infra",
+      "deps": [],
+      "acs": ["AC-02", "AC-12"],
+      "dod": "symlinked .jsonl and stat failures land in skipped, never in sessions, never a silent continue",
+      "files_hint": ["lib/claude/scan.js", "test/scan.test.js"],
+      "file": "docs/features/session-index/tasks/t14-symlink-skip-accounting.md",
+      "status": "todo"
+    },
+    {
+      "id": "T15",
+      "title": "views/session-index.js - add a real UI control for the project filter",
+      "layer": "ui",
+      "deps": [],
+      "acs": ["AC-05"],
+      "dod": "project-table rows link to ?project=<dir>, preserving q/limit",
+      "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
+      "file": "docs/features/session-index/tasks/t15-project-filter-ui-control.md",
+      "status": "todo"
+    },
+    {
+      "id": "T16",
+      "title": "views/session-index.js - render skipped/limit notes in both empty-state branches",
+      "layer": "ui",
+      "deps": [],
+      "acs": ["AC-02", "AC-12"],
+      "dod": "catalogEmpty and searchHadNoMatch branches both render renderSkippedNote/renderLimitNote",
+      "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
+      "file": "docs/features/session-index/tasks/t16-skipped-note-in-empty-states.md",
+      "status": "todo"
+    },
+    {
+      "id": "T17",
+      "title": "views/session-index.js - derive the project path from cwd, not naive dash-splitting",
+      "layer": "ui",
+      "deps": [],
+      "acs": ["AC-15"],
+      "dod": "a project with a known cwd renders that path verbatim, no mid-word asterisk; no-cwd fallback unchanged",
+      "files_hint": ["views/session-index.js", "lib/claude/metrics.js", "test/session-index-view.test.js"],
+      "file": "docs/features/session-index/tasks/t17-project-path-use-cwd.md",
+      "status": "todo"
+    },
+    {
+      "id": "T18",
+      "title": "scripts/demo.mjs - never read the developer's real AGENT_OPS_HOME; keep fixtures in-window",
+      "layer": "infra",
+      "deps": [],
+      "acs": [],
+      "dod": "npm run demo never reads a real ~/.agent-ops/sessions.json; fixtures stay inside the 30-day window",
+      "files_hint": ["scripts/demo.mjs", "test/helpers.js"],
+      "file": "docs/features/session-index/tasks/t18-demo-fixtures-only-boundary.md",
+      "status": "todo"
+    },
+    {
+      "id": "T19",
+      "title": "test/scan.test.js, test/store.test.js - move mkdtempSync out of the committed fixture tree",
+      "layer": "tests",
+      "deps": [],
+      "acs": [],
+      "dod": "no mkdtempSync call targets fixtures/; both use os.tmpdir()",
+      "files_hint": ["test/scan.test.js", "test/store.test.js"],
+      "file": "docs/features/session-index/tasks/t19-temp-dirs-out-of-fixtures.md",
+      "status": "todo"
+    },
+    {
+      "id": "T20",
+      "title": "Restore .cursor/rules/*.mdc mirrors deleted outside their own commit",
+      "layer": "infra",
+      "deps": [],
+      "acs": [],
+      "dod": ".cursor/rules/javascript.mdc, tests.mdc, views.mdc exist again and match .claude/rules/",
+      "files_hint": [".cursor/rules/javascript.mdc", ".cursor/rules/tests.mdc", ".cursor/rules/views.mdc"],
+      "file": "docs/features/session-index/tasks/t20-restore-cursor-rules-mirrors.md",
+      "status": "todo"
     }
   ]
 }
