@@ -54,7 +54,7 @@
       "dod": "unit tests for dedup-by-message-id, allowlist-only field access, skip-on-corrupted and truncated-tail resiliency pass",
       "files_hint": ["lib/claude/metrics.js", "test/metrics-facts.test.js"],
       "file": "docs/features/session-index/tasks/t5-session-facts-allowlist-dedup.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T6",

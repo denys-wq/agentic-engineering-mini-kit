@@ -9,8 +9,8 @@ files_hint: ["lib/claude/metrics.js", "test/metrics-facts.test.js"]
 owner: "maintainer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T5 — lib/claude/metrics.js — факти сесії (allowlist + dedup)
