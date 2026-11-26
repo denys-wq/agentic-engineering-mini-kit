@@ -22,7 +22,7 @@
 | T13 | `parse.js`/`metrics.js`/`store.js` — захист від не-об'єктного JSON | infra | maintainer | M | — | done | COMMIT |
 | T14 | `scan.js` — симлінки/збої stat у `skipped`, не читання й не зникнення | infra | maintainer | S | — | done | COMMIT |
 | T15 | `views/session-index.js` — UI-елемент фільтра за проєктом | ui | maintainer | S | — | done | COMMIT |
-| T16 | `views/session-index.js` — лічильник «скипнуто» в empty-станах | ui | maintainer | S | — | todo | — |
+| T16 | `views/session-index.js` — лічильник «скипнуто» в empty-станах | ui | maintainer | S | — | done | COMMIT |
 | T17 | `views/session-index.js` — шлях проєкту з `cwd`, не дефіс-спліт | ui | maintainer | M | — | todo | — |
 | T18 | `scripts/demo.mjs` — лише fixtures, вікно годинника | infra | maintainer | S | — | todo | — |
 | T19 | Тимчасові теки тестів поза `fixtures/` | tests | maintainer | XS | — | todo | — |

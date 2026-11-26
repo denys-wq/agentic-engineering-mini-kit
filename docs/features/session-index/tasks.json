@@ -175,7 +175,7 @@
       "dod": "catalogEmpty and searchHadNoMatch branches both render renderSkippedNote/renderLimitNote",
       "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
       "file": "docs/features/session-index/tasks/t16-skipped-note-in-empty-states.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T17",

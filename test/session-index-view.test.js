@@ -56,6 +56,23 @@ test('empty — no projects/sessions: renders the empty state and nothing else',
   assert.doesNotMatch(html, /class="stats"/);
 });
 
+test('empty — catalog empty with skipped items: still shows the skipped Note', () => {
+  const html = sessionIndexPage(
+    baseData({
+      summary: { sessions: 0, activeDays: 0, turns: 0, tokens: 0 },
+      projectsTable: [],
+      sessions: [],
+      searchHadNoMatch: false,
+      skipped: [{ name: 'bad.jsonl', reason: 'invalid json mid-file' }],
+    }),
+  );
+  assert.match(html, /class="empty"/);
+  assert.match(html, /class="note"/);
+  assert.match(html, /1 item skipped/);
+  assert.match(html, /bad\.jsonl/);
+  assert.match(html, /invalid json mid-file/);
+});
+
 test('empty — search no match: retains the typed query and explains why it is empty', () => {
   const html = sessionIndexPage(
     baseData({

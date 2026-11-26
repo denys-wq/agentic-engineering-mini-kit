@@ -274,11 +274,11 @@ export function sessionIndexPage(data) {
   const catalogEmpty = summary.sessions === 0 && !searchHadNoMatch;
 
   if (catalogEmpty) {
-    return `${heading}${renderToolbar(filters)}${empty('No sessions found in CLAUDE_HOME for the last 30 days.')}`;
+    return `${heading}${renderToolbar(filters)}${renderLimitNote(limitNote)}${renderSkippedNote(skipped)}${empty('No sessions found in CLAUDE_HOME for the last 30 days.')}`;
   }
 
   if (searchHadNoMatch) {
-    return `${heading}${renderToolbar(filters)}${empty(`No sessions match "${q}".`)}`;
+    return `${heading}${renderToolbar(filters)}${renderLimitNote(limitNote)}${renderSkippedNote(skipped)}${empty(`No sessions match "${q}".`)}`;
   }
 
   return `${heading}${renderLimitNote(limitNote)}${renderSkippedNote(skipped)}${renderDefaultPanels(data, filters)}`;
