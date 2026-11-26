@@ -113,6 +113,38 @@ test('projects table: each project name is a link into that project filter', () 
   assert.match(html, hrefPattern, 'project row should render as a link whose href carries project=<encoded-project>');
 });
 
+test('T17/AC-15: a project row with a known cwd renders the real hyphenated path intact, no derived-path marker', () => {
+  const html = sessionIndexPage(
+    baseData({
+      projectsTable: [{ project: '-Users-demo-sources-web-shop', sessions: 2, tokens: 500, rank: 0, sparkline: [2], cwd: '/Users/demo/sources/web-shop' }],
+      dailyCharts: {
+        days: ['2026-08-22'],
+        sessionsByProjectPerDay: [{ day: '2026-08-22', byProject: { '-Users-demo-sources-web-shop': 2 }, total: 2 }],
+        tokensByTypePerDay: [{ day: '2026-08-22', output: 1, input: 1, cache: 1, total: 3 }],
+      },
+    }),
+  );
+  // The real cwd must render verbatim: the hyphen inside "web-shop" must survive, not be split
+  // into a bogus extra path segment, and a known cwd must not carry the derived-path "*" marker.
+  assert.match(html, /<span class="project-path">\/Users\/demo\/sources\/web-shop<\/span>/);
+  assert.doesNotMatch(html, /\/Users\/demo\/sources\/web\/shop/);
+  assert.doesNotMatch(html, /web-shop\*/);
+});
+
+test('T17: a project row with no known cwd still falls back to the derived dash-split path with the "*" marker, unchanged', () => {
+  const html = sessionIndexPage(
+    baseData({
+      projectsTable: [{ project: '-Users-demo-notes', sessions: 1, tokens: 10, rank: 0, sparkline: [1], cwd: null }],
+      dailyCharts: {
+        days: ['2026-08-22'],
+        sessionsByProjectPerDay: [{ day: '2026-08-22', byProject: { '-Users-demo-notes': 1 }, total: 1 }],
+        tokensByTypePerDay: [{ day: '2026-08-22', output: 1, input: 1, cache: 1, total: 3 }],
+      },
+    }),
+  );
+  assert.match(html, /<span class="project-path">\/Users\/demo\/notes\*<\/span>/);
+});
+
 test('XSS regression: a project name containing markup is always escaped', () => {
   const evilProject = '-Users-demo-<script>evil()</script>';
   const html = sessionIndexPage(

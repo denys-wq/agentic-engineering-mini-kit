@@ -9,8 +9,8 @@ files_hint: ["views/session-index.js", "lib/claude/metrics.js", "test/session-in
 owner: "maintainer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T17 — views/session-index.js — derive the project path from cwd, not naive dash-splitting

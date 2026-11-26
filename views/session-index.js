@@ -213,8 +213,9 @@ function renderProjectsTable(projectsTable, projectRank, { q, limit } = {}) {
   const rows = projectsTable
     .map((row) => {
       const rank = projectRank.get(row.project) ?? row.rank ?? null;
+      const path = row.cwd ? esc(row.cwd) : `${esc(restorePath(row.project))}*`;
       return `<tr>
-<td data-label="Project"><span class="project"><span class="${markClass(rank)}"></span><a href="${buildQuery({ project: row.project, q, limit })}" class="project-name">${esc(shortProjectName(row.project))}</a><span class="project-path">${esc(restorePath(row.project))}*</span></span></td>
+<td data-label="Project"><span class="project"><span class="${markClass(rank)}"></span><a href="${buildQuery({ project: row.project, q, limit })}" class="project-name">${esc(shortProjectName(row.project))}</a><span class="project-path">${path}</span></span></td>
 <td class="num" data-label="Sessions">${row.sessions}</td>
 <td class="num" data-label="Tokens">${fmtTokens(row.tokens)}</td>
 <td data-label="Activity" class="spark-cell">${renderSparkline(row.sparkline)}</td>

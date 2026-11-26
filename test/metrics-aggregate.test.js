@@ -124,6 +124,12 @@ test('AC-14: a search matching an aiTitle narrows the session list to that sessi
   assert.equal(result.sessions[0].sessionId, 'eeeeeeee-5555-4555-8555-555555555555');
 });
 
+test('T17/AC-15: a projects-table row carries the real cwd read off its sessions', () => {
+  const result = run({ project: '-Users-demo-sources-web-shop' });
+  assert.equal(result.projectsTable.length, 1);
+  assert.equal(result.projectsTable[0].cwd, '/Users/demo/sources/web-shop');
+});
+
 test('AC-15: the projects table sorts by total tokens, descending', () => {
   const result = run();
   const tokens = result.projectsTable.map((row) => row.tokens);

@@ -186,7 +186,7 @@
       "dod": "a project with a known cwd renders that path verbatim, no mid-word asterisk; no-cwd fallback unchanged",
       "files_hint": ["views/session-index.js", "lib/claude/metrics.js", "test/session-index-view.test.js"],
       "file": "docs/features/session-index/tasks/t17-project-path-use-cwd.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T18",
