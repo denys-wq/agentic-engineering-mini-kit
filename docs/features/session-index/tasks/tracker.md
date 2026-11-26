@@ -24,7 +24,7 @@
 | T15 | `views/session-index.js` — UI-елемент фільтра за проєктом | ui | maintainer | S | — | done | COMMIT |
 | T16 | `views/session-index.js` — лічильник «скипнуто» в empty-станах | ui | maintainer | S | — | done | COMMIT |
 | T17 | `views/session-index.js` — шлях проєкту з `cwd`, не дефіс-спліт | ui | maintainer | M | — | done | COMMIT |
-| T18 | `scripts/demo.mjs` — лише fixtures, вікно годинника | infra | maintainer | S | — | todo | — |
+| T18 | `scripts/demo.mjs` — лише fixtures, вікно годинника | infra | maintainer | S | — | done | COMMIT |
 | T19 | Тимчасові теки тестів поза `fixtures/` | tests | maintainer | XS | — | todo | — |
 | T20 | Відновити `.cursor/rules/*.mdc` | infra | maintainer | XS | — | todo | — |
 

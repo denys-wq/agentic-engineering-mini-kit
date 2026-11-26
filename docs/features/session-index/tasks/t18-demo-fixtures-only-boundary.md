@@ -9,8 +9,8 @@ files_hint: ["scripts/demo.mjs", "test/helpers.js"]
 owner: "maintainer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T18 — scripts/demo.mjs — never read the developer's real AGENT_OPS_HOME; keep fixtures in-window

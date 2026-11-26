@@ -197,7 +197,7 @@
       "dod": "npm run demo never reads a real ~/.agent-ops/sessions.json; fixtures stay inside the 30-day window",
       "files_hint": ["scripts/demo.mjs", "test/helpers.js"],
       "file": "docs/features/session-index/tasks/t18-demo-fixtures-only-boundary.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T19",

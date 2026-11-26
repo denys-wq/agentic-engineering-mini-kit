@@ -36,7 +36,8 @@ app.get('/', (req, res) => {
 
   const { sessions, skipped } = listSessionFiles(projectsDir());
   const labels = readLabels();
-  const result = aggregate({ files: sessions, skipped, labels, project, q, limit, now: new Date() });
+  const now = process.env.DEMO_NOW ? new Date(process.env.DEMO_NOW) : new Date();
+  const result = aggregate({ files: sessions, skipped, labels, project, q, limit, now });
 
   res.type('html').send(layout({
     title: 'agent-ops',
