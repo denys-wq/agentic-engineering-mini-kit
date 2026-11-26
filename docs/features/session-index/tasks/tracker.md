@@ -18,7 +18,7 @@
 | T9 | `public/chart-tip.js` — підказка графіка | ui | maintainer | S | T8 | done | COMMIT |
 | T10 | Бенчмарк p95 на теплому кеші (~200 сесій) | tests | maintainer | S | T7 | done | COMMIT |
 | T11 | Крос-панельні приймальні тести (AC-05 та інші) | tests | maintainer | M | T7, T9 | done | COMMIT |
-| T12 | `server.js`/`metrics.js` — захист query-параметрів від масивів | ports | maintainer | S | — | todo | — |
+| T12 | `server.js`/`metrics.js` — захист query-параметрів від масивів | ports | maintainer | S | — | done | COMMIT |
 | T13 | `parse.js`/`metrics.js`/`store.js` — захист від не-об'єктного JSON | infra | maintainer | M | — | todo | — |
 | T14 | `scan.js` — симлінки/збої stat у `skipped`, не читання й не зникнення | infra | maintainer | S | — | todo | — |
 | T15 | `views/session-index.js` — UI-елемент фільтра за проєктом | ui | maintainer | S | — | todo | — |

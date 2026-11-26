@@ -131,7 +131,7 @@
       "dod": "GET /?q=a&q=b (and repeated project/limit) returns 200, not 500",
       "files_hint": ["server.js", "lib/claude/metrics.js", "test/session-index-route.test.js"],
       "file": "docs/features/session-index/tasks/t12-query-param-type-guard.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T13",

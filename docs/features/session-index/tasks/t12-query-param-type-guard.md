@@ -9,8 +9,8 @@ files_hint: ["server.js", "lib/claude/metrics.js", "test/session-index-route.tes
 owner: "maintainer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T12 — server.js / metrics.js — guard query params against array values

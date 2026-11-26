@@ -52,3 +52,21 @@ test('an empty project filter ("" ) behaves as no filter at all', async (t) => {
   const countRows = (html) => (html.match(/<td data-label="Session">/g) ?? []).length;
   assert.equal(countRows(withEmptyProject), countRows(withoutProject));
 });
+
+test('AC-11/AC-14: a repeated q query key (Express turns it into an array) does not crash the page', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: FIXED_NOW });
+  const res = await srv.get('/?q=a&q=b');
+  assert.equal(res.status, 200);
+});
+
+test('AC-11/AC-14: a repeated project query key does not crash the page', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: FIXED_NOW });
+  const res = await srv.get('/?project=a&project=b');
+  assert.equal(res.status, 200);
+});
+
+test('AC-11/AC-14: a repeated limit query key does not crash the page', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: FIXED_NOW });
+  const res = await srv.get('/?limit=50&limit=100');
+  assert.equal(res.status, 200);
+});
