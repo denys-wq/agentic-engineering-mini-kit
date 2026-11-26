@@ -12,7 +12,7 @@
 | T3 | `lib/claude/parse.js` — толерантний JSONL-парсер | infra | maintainer | M | T1 | done | COMMIT |
 | T4 | `lib/store.js` — lookup власних назв | infra | maintainer | S | T1 | done | COMMIT |
 | T5 | `lib/claude/metrics.js` — факти сесії (allowlist + dedup) | domain | maintainer | M | T3 | done | COMMIT |
-| T6 | `lib/claude/metrics.js` — агрегація, фільтр, пошук, ліміт | app | maintainer | L | T2, T4, T5 | todo | — |
+| T6 | `lib/claude/metrics.js` — агрегація, фільтр, пошук, ліміт | app | maintainer | L | T2, T4, T5 | done | COMMIT |
 | T7 | Маршрут `GET /` у `server.js` | ports | maintainer | M | T6, T8 | todo | — |
 | T8 | `views/session-index.js` — композиція SCR-01 | ui | maintainer | L | T6 | todo | — |
 | T9 | `public/chart-tip.js` — підказка графіка | ui | maintainer | S | T8 | todo | — |

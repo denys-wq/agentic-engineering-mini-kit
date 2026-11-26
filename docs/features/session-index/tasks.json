@@ -65,7 +65,7 @@
       "dod": "unit tests for AC-01/05/06/07/09/13/14/15 pass against a fixed injected `now`",
       "files_hint": ["lib/claude/metrics.js", "test/metrics-aggregate.test.js"],
       "file": "docs/features/session-index/tasks/t6-aggregate-filter-pipeline.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T7",
