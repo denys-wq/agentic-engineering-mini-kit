@@ -120,7 +120,7 @@
       "dod": "end-to-end GET / scenarios for filter/search/limit/empty/privacy all match the spec'd outcome",
       "files_hint": ["test/session-index-acceptance.test.js"],
       "file": "docs/features/session-index/tasks/t11-cross-panel-acceptance-tests.md",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }

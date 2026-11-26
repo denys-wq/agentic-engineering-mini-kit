@@ -9,8 +9,8 @@ files_hint: ["test/session-index-acceptance.test.js"]
 owner: "maintainer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T11 — Крос-панельні приймальні тести (AC-05 та повний наскрізний набір)
