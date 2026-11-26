@@ -9,8 +9,8 @@ files_hint: ["public/chart-tip.js", "views/session-index.js"]
 owner: "maintainer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T9 — public/chart-tip.js — підказка графіка з data-tip

@@ -2,6 +2,10 @@
 // returns into the five states screens.md declares; it renders, it never recomputes a number.
 import { esc, icon, empty } from './layout.js';
 
+// Only this page has charts, so the chart-tip script is this page's own head addition, not
+// layout()'s — a future chart-less page should not pay for it.
+export const sessionIndexHead = '<script src="/chart-tip.js" defer></script>';
+
 function fmtTokens(n) {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;

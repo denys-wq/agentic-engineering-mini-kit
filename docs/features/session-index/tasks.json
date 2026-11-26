@@ -98,7 +98,7 @@
       "dod": "static route serves the script with correct content-type; structural CSP-safety check passes",
       "files_hint": ["public/chart-tip.js", "views/session-index.js"],
       "file": "docs/features/session-index/tasks/t9-chart-tooltip-script.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",

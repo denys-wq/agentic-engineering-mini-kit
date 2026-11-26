@@ -7,7 +7,7 @@ import { listSessionFiles } from './lib/claude/scan.js';
 import { readLabels } from './lib/store.js';
 import { aggregate } from './lib/claude/metrics.js';
 import { layout } from './views/layout.js';
-import { sessionIndexPage } from './views/session-index.js';
+import { sessionIndexPage, sessionIndexHead } from './views/session-index.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const app = express();
@@ -41,6 +41,7 @@ app.get('/', (req, res) => {
     title: 'agent-ops',
     source: 'Claude Code',
     home: claudeHome(),
+    head: sessionIndexHead,
     body: sessionIndexPage({ ...result, limitNote, project, q, limit }),
   }));
 });

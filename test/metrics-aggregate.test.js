@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import * as fs from 'node:fs';
+import * as os from 'node:os';
 import './helpers.js';
 import { listSessionFiles } from '../lib/claude/scan.js';
 import { readLabels } from '../lib/store.js';
@@ -69,9 +70,12 @@ test('AC-07/AC-13: label priority is store label > aiTitle > untitled fallback',
 });
 
 test('AC-09: a session is bucketed by the day of its first record, never a later record or mtime', (t) => {
-  const projectDir = join(fixtureHome, 'projects', 'tmp-ac09-standin');
+  // Outside fixtures/claude-home entirely: node --test runs files concurrently, and that tree is
+  // shared read-only ground truth other files assert exact listings against (test/scan.test.js).
+  const tmpRoot = fs.mkdtempSync(join(os.tmpdir(), 'session-index-ac09-'));
+  t.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
+  const projectDir = join(tmpRoot, 'tmp-ac09-standin');
   fs.mkdirSync(projectDir, { recursive: true });
-  t.after(() => fs.rmSync(projectDir, { recursive: true, force: true }));
 
   const firstTs = '2026-08-20T23:50:00.000Z';
   const laterTs = '2026-08-21T01:00:00.000Z';
@@ -88,7 +92,7 @@ test('AC-09: a session is bucketed by the day of its first record, never a later
   const expectedDay = localDayKey(new Date(firstTs));
   const wrongDay = localDayKey(new Date(laterTs));
 
-  const { sessions, skipped } = listSessionFiles(join(fixtureHome, 'projects'));
+  const { sessions, skipped } = listSessionFiles(tmpRoot);
   const file = sessions.find((s) => s.path === sessionPath);
   assert.ok(file, 'the crafted fixture file must be found by scan');
 
