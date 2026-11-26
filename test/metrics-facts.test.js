@@ -78,3 +78,15 @@ test('AC-03: only the ADR-0001 allowlisted fields are ever read off a record —
   assert.equal(facts.turns, 1);
   assert.equal(facts.tokensByModel['claude-spy'], 30);
 });
+
+test('AC-02: a non-object record (e.g. a JSONL line that parsed to null) does not throw and is treated as absent', () => {
+  const facts = factsFromRecords([null]);
+  assert.equal(facts.aiTitle, null);
+  assert.equal(facts.turns, 0);
+  assert.equal(facts.totalTokens, 0);
+});
+
+test('AC-02: a non-string aiTitle on an ai-title record does not throw and is treated as absent', () => {
+  const facts = factsFromRecords([{ type: 'ai-title', aiTitle: 12345 }]);
+  assert.equal(facts.aiTitle, null);
+});

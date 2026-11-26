@@ -142,7 +142,7 @@
       "dod": "null/non-object JSONL record, non-string label/aiTitle, and null sessions.json all degrade gracefully, never throw",
       "files_hint": ["lib/claude/parse.js", "lib/claude/metrics.js", "lib/store.js", "test/parse.test.js", "test/metrics-facts.test.js", "test/store.test.js"],
       "file": "docs/features/session-index/tasks/t13-non-object-json-guards.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T14",

@@ -40,3 +40,30 @@ test('a corrupted (non-JSON) store file is an empty store, not an error (AC-13)'
   process.env.AGENT_OPS_HOME = tmp;
   assert.deepEqual(readLabels(), {});
 });
+
+test('a store file that is valid JSON but parses to null is an empty store, not an error (AC-13)', (t) => {
+  const tmp = fs.mkdtempSync(join(fixtureAgentOpsHome, 'tmp-store-'));
+  t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); process.env.AGENT_OPS_HOME = prev; });
+  fs.writeFileSync(join(tmp, 'sessions.json'), 'null');
+  const prev = process.env.AGENT_OPS_HOME;
+  process.env.AGENT_OPS_HOME = tmp;
+  assert.deepEqual(readLabels(), {});
+});
+
+test('a store file that is valid JSON but parses to an array is an empty store, not an error (AC-13)', (t) => {
+  const tmp = fs.mkdtempSync(join(fixtureAgentOpsHome, 'tmp-store-'));
+  t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); process.env.AGENT_OPS_HOME = prev; });
+  fs.writeFileSync(join(tmp, 'sessions.json'), '[1,2]');
+  const prev = process.env.AGENT_OPS_HOME;
+  process.env.AGENT_OPS_HOME = tmp;
+  assert.deepEqual(readLabels(), {});
+});
+
+test('a store file that is valid JSON but parses to a string is an empty store, not an error (AC-13)', (t) => {
+  const tmp = fs.mkdtempSync(join(fixtureAgentOpsHome, 'tmp-store-'));
+  t.after(() => { fs.rmSync(tmp, { recursive: true, force: true }); process.env.AGENT_OPS_HOME = prev; });
+  fs.writeFileSync(join(tmp, 'sessions.json'), '"x"');
+  const prev = process.env.AGENT_OPS_HOME;
+  process.env.AGENT_OPS_HOME = tmp;
+  assert.deepEqual(readLabels(), {});
+});

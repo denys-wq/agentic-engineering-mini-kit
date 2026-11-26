@@ -9,8 +9,8 @@ files_hint: ["lib/claude/parse.js", "lib/claude/metrics.js", "lib/store.js", "te
 owner: "maintainer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T13 — parse.js / metrics.js / store.js — guard against non-object JSON

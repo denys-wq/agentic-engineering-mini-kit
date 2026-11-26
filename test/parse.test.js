@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
 import './helpers.js';
 import { parseSessionFile } from '../lib/claude/parse.js';
 import { fixtureHome } from './helpers.js';
@@ -44,4 +46,23 @@ test('an unreadable file never throws and is reported as corrupted: unreadable',
   const r = parseSessionFile(join(dir, 'does-not-exist.jsonl'));
   assert.equal(r.corrupted, true);
   assert.equal(r.reason, 'unreadable');
+});
+
+test('a mid-file line that is valid JSON but not a plain object (null) is treated as corrupted, same as unparseable (AC-02)', (t) => {
+  const tmpRoot = fs.mkdtempSync(join(os.tmpdir(), 'session-index-t13-parse-'));
+  t.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
+  const path = join(tmpRoot, 'non-object-mid-file.jsonl');
+  fs.writeFileSync(
+    path,
+    [
+      JSON.stringify({ type: 'user', timestamp: '2026-08-20T00:00:00.000Z', message: { role: 'user', content: 'hi' } }),
+      'null',
+      '',
+    ].join('\n'),
+  );
+
+  const r = parseSessionFile(path);
+  assert.equal(r.corrupted, true);
+  assert.equal(r.reason, 'invalid json mid-file');
+  assert.deepEqual(r.records, []);
 });

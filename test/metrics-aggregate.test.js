@@ -131,6 +131,31 @@ test('AC-15: the projects table sorts by total tokens, descending', () => {
   assert.deepEqual(tokens, sorted);
 });
 
+test('AC-02/AC-13: a non-string aiTitle does not throw .toLowerCase is not a function when a search query is applied', (t) => {
+  const tmpRoot = fs.mkdtempSync(join(os.tmpdir(), 'session-index-t13-aggregate-'));
+  t.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
+  const projectDir = join(tmpRoot, 'tmp-t13-standin');
+  fs.mkdirSync(projectDir, { recursive: true });
+
+  const ts = '2026-08-20T23:50:00.000Z';
+  const sessionPath = join(projectDir, '66666666-aaaa-4bbb-8ccc-000000000010.jsonl');
+  fs.writeFileSync(
+    sessionPath,
+    [
+      JSON.stringify({ type: 'user', timestamp: ts, message: { role: 'user', content: 'hi' } }),
+      JSON.stringify({ type: 'ai-title', aiTitle: 12345, sessionId: '66666666-aaaa-4bbb-8ccc-000000000010' }),
+    ].join('\n') + '\n',
+  );
+
+  const { sessions, skipped } = listSessionFiles(tmpRoot);
+  const file = sessions.find((s) => s.path === sessionPath);
+  assert.ok(file, 'the crafted fixture file must be found by scan');
+
+  assert.doesNotThrow(() => {
+    aggregate({ files: [file], skipped, labels: {}, now: new Date('2026-08-25T12:00:00.000Z'), q: 'anything' });
+  });
+});
+
 test('the limit slices the sorted-by-mtime session list without touching the other panels', () => {
   const full = run();
   const limited = run({ limit: 1 });
