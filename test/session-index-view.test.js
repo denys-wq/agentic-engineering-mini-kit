@@ -145,6 +145,29 @@ test('T17: a project row with no known cwd still falls back to the derived dash-
   assert.match(html, /<span class="project-path">\/Users\/demo\/notes\*<\/span>/);
 });
 
+test('toolbar: clearing the project filter preserves a non-default limit', () => {
+  const html = sessionIndexPage(baseData({ project: '-Users-demo-sources-checkout-api', limit: 1000 }));
+  const clearLink = html.match(/Project:.*?<a href="([^"]+)">clear<\/a>/s);
+  assert.ok(clearLink, 'project clear link not found in toolbar');
+  assert.match(clearLink[1], /limit=1000/, 'clearing the project filter must keep the chosen limit');
+});
+
+test('toolbar: clearing the search query preserves a non-default limit', () => {
+  const html = sessionIndexPage(baseData({ q: 'checkout', limit: 1000 }));
+  const clearLink = html.match(/<a class="clear" href="([^"]+)">Clear<\/a>/);
+  assert.ok(clearLink, 'search clear link not found in toolbar');
+  assert.match(clearLink[1], /limit=1000/, 'clearing the search query must keep the chosen limit');
+});
+
+test('toolbar: the search form carries the current limit as a hidden field', () => {
+  const html = sessionIndexPage(baseData({ limit: 1000 }));
+  assert.match(
+    html,
+    /<form class="search"[^>]*>[\s\S]*?<input type="hidden" name="limit" value="1000">/,
+    'submitting search must not drop a non-default limit',
+  );
+});
+
 test('XSS regression: a project name containing markup is always escaped', () => {
   const evilProject = '-Users-demo-<script>evil()</script>';
   const html = sessionIndexPage(

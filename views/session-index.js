@@ -167,7 +167,7 @@ function renderStatStrip(summary) {
 
 function renderToolbar({ project, q, limit }) {
   const projectNote = project
-    ? `<span class="control">${icon('project')}Project: <strong>${esc(project)}</strong> <a href="${buildQuery({ q })}">clear</a></span>`
+    ? `<span class="control">${icon('project')}Project: <strong>${esc(project)}</strong> <a href="${buildQuery({ q, limit })}">clear</a></span>`
     : '';
   const limitLinks = [50, 100, 1000]
     .map((value) => {
@@ -180,9 +180,10 @@ function renderToolbar({ project, q, limit }) {
 ${projectNote}
 <form class="search" method="get">
 ${project ? `<input type="hidden" name="project" value="${esc(project)}">` : ''}
+${limit ? `<input type="hidden" name="limit" value="${esc(limit)}">` : ''}
 <input type="text" name="q" value="${esc(q ?? '')}" placeholder="Search sessions">
 <button type="submit">${icon('search')}Search</button>
-${q ? `<a class="clear" href="${buildQuery({ project })}">Clear</a>` : ''}
+${q ? `<a class="clear" href="${buildQuery({ project, limit })}">Clear</a>` : ''}
 </form>
 <span class="control"><span class="label">Limit</span><span class="segmented">${limitLinks}</span></span>
 </div>`;
