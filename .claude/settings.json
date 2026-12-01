@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run verify)",
+      "Bash(curl -s \"http://127.0.0.1:4180/*)",
+      "Bash(curl -s http://127.0.0.1:4180/*)",
+      "Bash(node scripts/pin-fixture-mtimes.mjs)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/verify-hook.mjs",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
