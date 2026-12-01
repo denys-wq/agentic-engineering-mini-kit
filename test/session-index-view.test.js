@@ -28,6 +28,7 @@ function baseData(overrides = {}) {
     project: null,
     q: '',
     limit: 50,
+    now: new Date(),
     ...overrides,
   };
 }

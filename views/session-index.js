@@ -12,8 +12,8 @@ function fmtTokens(n) {
   return String(n);
 }
 
-function relativeTime(mtimeMs) {
-  const diffMs = Date.now() - mtimeMs;
+function relativeTime(mtimeMs, now) {
+  const diffMs = now.getTime() - mtimeMs;
   const hours = diffMs / 3_600_000;
   if (hours < 1) return 'just now';
   if (hours < 24) return `${Math.round(hours)}h ago`;
@@ -209,14 +209,13 @@ function renderLimitNote(limitNote) {
   return `<div class="note">${esc(limitNote)}</div>`;
 }
 
-function renderProjectsTable(projectsTable, projectRank, { q, limit } = {}) {
+function renderProjectsTable(projectsTable, { q, limit } = {}) {
   if (!projectsTable.length) return '';
   const rows = projectsTable
     .map((row) => {
-      const rank = projectRank.get(row.project) ?? row.rank ?? null;
       const path = row.cwd ? esc(row.cwd) : `${esc(restorePath(row.project))}*`;
       return `<tr>
-<td data-label="Project"><span class="project"><span class="${markClass(rank)}"></span><a href="${buildQuery({ project: row.project, q, limit })}" class="project-name">${esc(shortProjectName(row.project))}</a><span class="project-path">${path}</span></span></td>
+<td data-label="Project"><span class="project"><span class="${markClass(row.rank)}"></span><a href="${buildQuery({ project: row.project, q, limit })}" class="project-name">${esc(shortProjectName(row.project))}</a><span class="project-path">${path}</span></span></td>
 <td class="num" data-label="Sessions">${row.sessions}</td>
 <td class="num" data-label="Tokens">${fmtTokens(row.tokens)}</td>
 <td data-label="Activity" class="spark-cell">${renderSparkline(row.sparkline)}</td>
@@ -232,14 +231,14 @@ function renderProjectsTable(projectsTable, projectRank, { q, limit } = {}) {
 </div>`;
 }
 
-function renderSessionsTable(sessions) {
+function renderSessionsTable(sessions, now) {
   const rows = sessions
     .map((s) => {
       const labelClass = s.label ? 'title' : 'untitled';
       return `<tr>
 <td data-label="Session"><span class="${labelClass} id" title="${esc(s.sessionId)}">${esc(s.displaySignature)}</span></td>
 <td class="id" data-label="Project">${esc(s.project)}</td>
-<td class="when" data-label="When">${esc(relativeTime(s.mtimeMs))}</td>
+<td class="when" data-label="When">${esc(relativeTime(s.mtimeMs, now))}</td>
 <td class="num" data-label="Tokens">${fmtTokens(s.totalTokens)}</td>
 </tr>`;
     })
@@ -262,8 +261,8 @@ ${renderToolbar(filters)}
 <div class="panel"><h2>Tokens by type</h2>${renderTokensByTypeChart(data.dailyCharts)}</div>
 </div>
 ${renderModelsBar(data.modelsDistribution)}
-${renderProjectsTable(data.projectsTable, projectRank, filters)}
-${renderSessionsTable(data.sessions)}`;
+${renderProjectsTable(data.projectsTable, filters)}
+${renderSessionsTable(data.sessions, data.now)}`;
 }
 
 export function sessionIndexPage(data) {

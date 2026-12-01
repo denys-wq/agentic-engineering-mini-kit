@@ -68,6 +68,29 @@ test('an unreadable project (e.g. a symlink) is skipped with a short reason, sca
   assert.equal(skipped[0].reason, 'unreadable project');
 });
 
+test('a symlinked project dir is skipped with reason "symlink", distinct from a stat failure (AC-12, spec §6.1)', (t) => {
+  const real = fs.lstatSync;
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-project-symlink-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  fs.mkdirSync(join(tmp, 'good-project'));
+  fs.writeFileSync(join(tmp, 'good-project', 'session-one.jsonl'), '{"type":"user","timestamp":"2026-08-20T00:00:00.000Z"}\n');
+  fs.mkdirSync(join(tmp, 'linked-project'));
+
+  t.mock.method(fs, 'lstatSync', (p) => {
+    if (String(p).endsWith('linked-project')) {
+      return { isSymbolicLink: () => true, isDirectory: () => false, isFile: () => false };
+    }
+    return real(p);
+  });
+
+  const { sessions, skipped } = listSessionFiles(tmp);
+  assert.equal(sessions.length, 1);
+  assert.equal(sessions[0].project, 'good-project');
+  assert.equal(skipped.length, 1);
+  assert.equal(skipped[0].name, 'linked-project');
+  assert.equal(skipped[0].reason, 'symlink');
+});
+
 test('a symlinked/unreadable session file is skipped and counted, never read as a session (AC-02, AC-12, spec §6.1)', (t) => {
   const real = fs.lstatSync;
   const tmp = fs.mkdtempSync(join(os.tmpdir(), 'tmp-session-symlink-'));
