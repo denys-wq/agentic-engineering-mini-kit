@@ -4,9 +4,11 @@ import { fileURLToPath } from 'node:url';
 
 export const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const fixtureHome = join(repoRoot, 'fixtures', 'claude-home');
+export const fixtureAgentOpsHome = join(repoRoot, 'fixtures', 'agent-ops-home');
 
-// Tests must never inherit a caller's personal Claude directory.
+// Tests must never inherit a caller's personal Claude directory or dashboard store.
 process.env.CLAUDE_HOME = fixtureHome;
+process.env.AGENT_OPS_HOME = fixtureAgentOpsHome;
 
 export async function startServer() {
   const { app } = await import('../server.js');

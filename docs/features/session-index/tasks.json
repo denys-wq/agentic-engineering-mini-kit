@@ -1,0 +1,236 @@
+{
+  "slug": "session-index",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Extend fixtures and test harness with edge-case scenarios",
+      "layer": "tests",
+      "deps": [],
+      "acs": ["AC-02", "AC-04", "AC-08", "AC-12", "AC-13"],
+      "dod": "fixtures/helpers read without failure; npm run verify stays green",
+      "files_hint": ["fixtures/claude-home/projects/", "fixtures/agent-ops-home/sessions.json", "test/helpers.js"],
+      "file": "docs/features/session-index/tasks/t1-extend-fixtures-and-harness.md",
+      "status": "done"
+    },
+    {
+      "id": "T2",
+      "title": "lib/claude/scan.js - list top-level projects and session files",
+      "layer": "infra",
+      "deps": ["T1"],
+      "acs": ["AC-04", "AC-12"],
+      "dod": "unit tests for AC-04 (nested transcripts excluded) and AC-12 (empty/unreadable project) pass",
+      "files_hint": ["lib/claude/scan.js", "test/scan.test.js"],
+      "file": "docs/features/session-index/tasks/t2-scan-claude-home.md",
+      "status": "done"
+    },
+    {
+      "id": "T3",
+      "title": "lib/claude/parse.js - tolerant JSONL parser",
+      "layer": "infra",
+      "deps": ["T1"],
+      "acs": ["AC-02", "AC-08"],
+      "dod": "unit tests for AC-02 (corrupted file skipped) and AC-08 (truncated tail tolerated) pass",
+      "files_hint": ["lib/claude/parse.js", "test/parse.test.js"],
+      "file": "docs/features/session-index/tasks/t3-tolerant-jsonl-parser.md",
+      "status": "done"
+    },
+    {
+      "id": "T4",
+      "title": "lib/store.js - lookup session labels from AGENT_OPS_HOME",
+      "layer": "infra",
+      "deps": ["T1"],
+      "acs": ["AC-13"],
+      "dod": "unit tests for missing/empty/unreadable store and a known label all return the spec'd result",
+      "files_hint": ["lib/store.js", "test/store.test.js"],
+      "file": "docs/features/session-index/tasks/t4-dashboard-store-lookup.md",
+      "status": "done"
+    },
+    {
+      "id": "T5",
+      "title": "lib/claude/metrics.js - per-session facts (allowlist + dedup)",
+      "layer": "domain",
+      "deps": ["T3"],
+      "acs": ["AC-01", "AC-02", "AC-03", "AC-08"],
+      "dod": "unit tests for dedup-by-message-id, allowlist-only field access, skip-on-corrupted and truncated-tail resiliency pass",
+      "files_hint": ["lib/claude/metrics.js", "test/metrics-facts.test.js"],
+      "file": "docs/features/session-index/tasks/t5-session-facts-allowlist-dedup.md",
+      "status": "done"
+    },
+    {
+      "id": "T6",
+      "title": "lib/claude/metrics.js - aggregate, filter, search, limit",
+      "layer": "app",
+      "deps": ["T2", "T4", "T5"],
+      "acs": ["AC-01", "AC-05", "AC-06", "AC-07", "AC-09", "AC-13", "AC-14", "AC-15"],
+      "dod": "unit tests for AC-01/05/06/07/09/13/14/15 pass against a fixed injected `now`",
+      "files_hint": ["lib/claude/metrics.js", "test/metrics-aggregate.test.js"],
+      "file": "docs/features/session-index/tasks/t6-aggregate-filter-pipeline.md",
+      "status": "done"
+    },
+    {
+      "id": "T7",
+      "title": "Wire GET / route in server.js (query params + composition)",
+      "layer": "ports",
+      "deps": ["T6", "T8"],
+      "acs": ["AC-11"],
+      "dod": "route test for all three limit branches (invalid/over-1000/valid) passes; npm run verify green",
+      "files_hint": ["server.js", "test/session-index-route.test.js"],
+      "file": "docs/features/session-index/tasks/t7-wire-dashboard-route.md",
+      "status": "done"
+    },
+    {
+      "id": "T8",
+      "title": "views/session-index.js - compose SCR-01 (all 5 states)",
+      "layer": "ui",
+      "deps": ["T6"],
+      "acs": ["AC-02", "AC-07", "AC-10", "AC-11", "AC-12", "AC-13", "AC-14", "AC-15"],
+      "dod": "one test per SCR-01 state (default/empty-none/empty-search/partial-skipped/validation-limit) plus an esc() regression pass",
+      "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
+      "file": "docs/features/session-index/tasks/t8-compose-dashboard-view.md",
+      "status": "done"
+    },
+    {
+      "id": "T9",
+      "title": "public/chart-tip.js - render chart tooltip from data-tip",
+      "layer": "ui",
+      "deps": ["T8"],
+      "acs": ["AC-09"],
+      "dod": "static route serves the script with correct content-type; structural CSP-safety check passes",
+      "files_hint": ["public/chart-tip.js", "views/session-index.js"],
+      "file": "docs/features/session-index/tasks/t9-chart-tooltip-script.md",
+      "status": "done"
+    },
+    {
+      "id": "T10",
+      "title": "Warm-cache p95 benchmark on ~200 synthetic sessions (informational)",
+      "layer": "tests",
+      "deps": ["T7"],
+      "acs": [],
+      "dod": "benchmark runs inside npm run verify, always green, logs p95 without hard-failing on threshold",
+      "files_hint": ["test/perf-benchmark.test.js"],
+      "file": "docs/features/session-index/tasks/t10-perf-benchmark-warm-cache.md",
+      "status": "done"
+    },
+    {
+      "id": "T11",
+      "title": "Cross-panel acceptance tests (AC-05 and the full end-to-end set)",
+      "layer": "tests",
+      "deps": ["T7", "T9"],
+      "acs": ["AC-05", "AC-10", "AC-11", "AC-12", "AC-13", "AC-14"],
+      "dod": "end-to-end GET / scenarios for filter/search/limit/empty/privacy all match the spec'd outcome",
+      "files_hint": ["test/session-index-acceptance.test.js"],
+      "file": "docs/features/session-index/tasks/t11-cross-panel-acceptance-tests.md",
+      "status": "done"
+    },
+    {
+      "id": "T12",
+      "title": "server.js / metrics.js - guard query params against array values",
+      "layer": "ports",
+      "deps": [],
+      "acs": ["AC-11", "AC-14"],
+      "dod": "GET /?q=a&q=b (and repeated project/limit) returns 200, not 500",
+      "files_hint": ["server.js", "lib/claude/metrics.js", "test/session-index-route.test.js"],
+      "file": "docs/features/session-index/tasks/t12-query-param-type-guard.md",
+      "status": "done"
+    },
+    {
+      "id": "T13",
+      "title": "parse.js / metrics.js / store.js - guard against non-object JSON",
+      "layer": "infra",
+      "deps": [],
+      "acs": ["AC-02", "AC-13"],
+      "dod": "null/non-object JSONL record, non-string label/aiTitle, and null sessions.json all degrade gracefully, never throw",
+      "files_hint": ["lib/claude/parse.js", "lib/claude/metrics.js", "lib/store.js", "test/parse.test.js", "test/metrics-facts.test.js", "test/store.test.js"],
+      "file": "docs/features/session-index/tasks/t13-non-object-json-guards.md",
+      "status": "done"
+    },
+    {
+      "id": "T14",
+      "title": "lib/claude/scan.js - symlinked/unreadable session files must be skipped, not read or dropped",
+      "layer": "infra",
+      "deps": [],
+      "acs": ["AC-02", "AC-12"],
+      "dod": "symlinked .jsonl and stat failures land in skipped, never in sessions, never a silent continue",
+      "files_hint": ["lib/claude/scan.js", "test/scan.test.js"],
+      "file": "docs/features/session-index/tasks/t14-symlink-skip-accounting.md",
+      "status": "done"
+    },
+    {
+      "id": "T15",
+      "title": "views/session-index.js - add a real UI control for the project filter",
+      "layer": "ui",
+      "deps": [],
+      "acs": ["AC-05"],
+      "dod": "project-table rows link to ?project=<dir>, preserving q/limit",
+      "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
+      "file": "docs/features/session-index/tasks/t15-project-filter-ui-control.md",
+      "status": "done"
+    },
+    {
+      "id": "T16",
+      "title": "views/session-index.js - render skipped/limit notes in both empty-state branches",
+      "layer": "ui",
+      "deps": [],
+      "acs": ["AC-02", "AC-12"],
+      "dod": "catalogEmpty and searchHadNoMatch branches both render renderSkippedNote/renderLimitNote",
+      "files_hint": ["views/session-index.js", "test/session-index-view.test.js"],
+      "file": "docs/features/session-index/tasks/t16-skipped-note-in-empty-states.md",
+      "status": "done"
+    },
+    {
+      "id": "T17",
+      "title": "views/session-index.js - derive the project path from cwd, not naive dash-splitting",
+      "layer": "ui",
+      "deps": [],
+      "acs": ["AC-15"],
+      "dod": "a project with a known cwd renders that path verbatim, no mid-word asterisk; no-cwd fallback unchanged",
+      "files_hint": ["views/session-index.js", "lib/claude/metrics.js", "test/session-index-view.test.js"],
+      "file": "docs/features/session-index/tasks/t17-project-path-use-cwd.md",
+      "status": "done"
+    },
+    {
+      "id": "T18",
+      "title": "scripts/demo.mjs - never read the developer's real AGENT_OPS_HOME; keep fixtures in-window",
+      "layer": "infra",
+      "deps": [],
+      "acs": [],
+      "dod": "npm run demo never reads a real ~/.agent-ops/sessions.json; fixtures stay inside the 30-day window",
+      "files_hint": ["scripts/demo.mjs", "test/helpers.js"],
+      "file": "docs/features/session-index/tasks/t18-demo-fixtures-only-boundary.md",
+      "status": "done"
+    },
+    {
+      "id": "T19",
+      "title": "test/scan.test.js, test/store.test.js - move mkdtempSync out of the committed fixture tree",
+      "layer": "tests",
+      "deps": [],
+      "acs": [],
+      "dod": "no mkdtempSync call targets fixtures/; both use os.tmpdir()",
+      "files_hint": ["test/scan.test.js", "test/store.test.js"],
+      "file": "docs/features/session-index/tasks/t19-temp-dirs-out-of-fixtures.md",
+      "status": "done"
+    },
+    {
+      "id": "T20",
+      "title": "Restore .cursor/rules/*.mdc mirrors deleted outside their own commit",
+      "layer": "infra",
+      "deps": [],
+      "acs": [],
+      "dod": ".cursor/rules/javascript.mdc, tests.mdc, views.mdc exist again and match .claude/rules/",
+      "files_hint": [".cursor/rules/javascript.mdc", ".cursor/rules/tests.mdc", ".cursor/rules/views.mdc"],
+      "file": "docs/features/session-index/tasks/t20-restore-cursor-rules-mirrors.md",
+      "status": "done"
+    },
+    {
+      "id": "T21",
+      "title": "test/no-temp-dirs-in-fixtures.test.js - resolve its own directory with fileURLToPath, not raw URL#pathname",
+      "layer": "tests",
+      "deps": [],
+      "acs": [],
+      "dod": "regression test is RED against the pre-fix .pathname derivation and GREEN after switching to fileURLToPath",
+      "files_hint": ["test/no-temp-dirs-in-fixtures.test.js"],
+      "file": "docs/features/session-index/tasks/t21-guard-test-path-non-ascii.md",
+      "status": "done"
+    }
+  ]
+}
